@@ -1,0 +1,18 @@
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/
+*.pt
+go2rtc
+go2rtc.bak.*
+.claude/settings.local.json
+config/config.yaml
+logs/
+run/
+.build/
+
+# Internal working notes — not part of the project's documentation, never committed.
+progress.MD

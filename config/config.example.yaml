@@ -1,0 +1,50 @@
+cameras:
+- animal_detection_enabled: false
+  connection_type: onvif
+  enabled: true
+  group: Indoor
+  host: 192.168.1.100
+  id: replace-with-uuid
+  main_stream_profile: PROFILE_000
+  main_stream_rtsp: ''
+  motion_enabled: true
+  motion_sensitivity: 0.5
+  motion_snapshot: true
+  name: Example camera
+  ondevice_motion_enabled: false
+  onvif_port: 8000
+  password: CHANGE_ME
+  person_detection_enabled: true
+  port: 554
+  ptz_enabled: false
+  recording_enabled: true
+  recording_mode: motion
+  rtsp_url: ''
+  sub_stream_profile: PROFILE_001
+  sub_stream_rtsp: ''
+  thingino: false
+  thingino_api_key: ''
+  timestamp_overlay: true
+  username: admin
+go2rtc:
+  api_port: 1984
+  binary: /path/to/go2rtc
+  config_path: data/go2rtc.yaml
+  rtsp_port: 8554
+  webrtc_port: 8555
+ha:
+  broker_host: 192.168.1.1
+  broker_port: 1883
+  discovery_prefix: homeassistant
+  enabled: false
+  password: CHANGE_ME
+  server_address: 192.168.1.1
+  username: CHANGE_ME
+recording:
+  enabled: true
+  path: data/recordings
+  retention_days: 7
+  segment_seconds: 900
+server:
+  host: 0.0.0.0
+  port: 8080

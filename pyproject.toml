@@ -1,0 +1,46 @@
+[project]
+name = "pynvr"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "onvif-zeep",
+    "wsdiscovery",
+    "pydantic-settings",
+    "pyyaml",
+    "httpx",
+    "python-multipart",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+detection = ["mediapipe>=0.10"]      # x86_64 / macOS: pip install pynvr[detection]
+detection-arm = ["ai-edge-litert"]   # ARM64 Linux / Termux proot-distro: pip install pynvr[detection-arm]
+dev = ["ruff", "pytest", "pytest-asyncio"]
+
+[project.scripts]
+pynvr = "pynvr.main:run"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pynvr*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# E501: line length handled by line-length above, not a hard error
+# E701: aligned one-line `if x: y = z` blocks are intentional in thingino_client.py
+# E402: router imports after `app = FastAPI()` in main.py avoid a circular import
+ignore = ["E501", "E701", "E402"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

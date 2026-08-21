@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to pyNVR",
+        "data": {
+          "host": "pyNVR server host / IP",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to pyNVR. Check the address and port."
+    },
+    "abort": {
+      "already_configured": "This pyNVR instance is already configured."
+    }
+  }
+}
